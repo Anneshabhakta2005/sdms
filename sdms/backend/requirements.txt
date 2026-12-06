@@ -1,8 +1,0 @@
-Flask
-PyMySQL
-cryptography
-bcrypt
-PyJWT
-flask-cors
-python-dotenv
-gunicorn

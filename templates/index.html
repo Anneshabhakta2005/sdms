@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow">SIMPLE · FAST · PAPERLESS</span><h1>Submit your documents.<br><span>We’ll take it from here.</span></h1>
+  <p>Upload your academic documents securely for the office to review. No student account or password is required.</p>
+  <div class="hero-points"><span>✓ Easy document submission</span><span>✓ Review status managed by office</span></div></div>
+  <div class="hero-art"><div class="art-card back"></div><div class="art-card front"><div class="file-icon">PDF</div><b>Documents</b><small>Ready for review</small><div class="progress"><i></i></div><small>Upload portal</small></div><div class="spark">✦</div></div>
+</section>
+<section class="content-grid">
+  <div class="form-panel">
+    <div class="section-head"><div><span class="eyebrow">STUDENT PORTAL</span><h2>Upload a document</h2></div><span class="step">01 / SUBMIT</span></div>
+    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+      <div class="fields two">
+        <label>Student full name <span>*</span><input name="student_name" placeholder="e.g. Ananya Sharma" required maxlength="100"></label>
+        <label>Student ID / Roll number <span>*</span><input name="student_id" placeholder="e.g. STU2026001" required maxlength="40"></label>
+      </div>
+      <label>Email address <span>*</span><input type="email" name="email" placeholder="you@example.com" required maxlength="120"></label>
+      <label>Document type <span>*</span><select name="document_type" required><option value="">Choose document type</option><option>Mark Sheet</option><option>Certificate</option><option>ID Proof</option><option>Address Proof</option><option>Other</option></select></label>
+      <label class="upload-box"><input type="file" name="document" required accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"><span class="upload-symbol">↑</span><b>Choose a file to upload</b><small>PDF, PNG, JPG, DOC or DOCX · Maximum 10 MB</small></label>
+      <label>Additional note <small class="optional">(optional)</small><textarea name="notes" rows="3" placeholder="Add any details the office should know..."></textarea></label>
+      <div class="privacy-note">ⓘ Please upload only documents requested by your institution. This demo has no student login.</div>
+      <button class="primary-btn" type="submit">Submit document <span>→</span></button>
+    </form>
+  </div>
+  <aside class="side-panel"><div class="side-icon">✧</div><h3>What happens next?</h3><ol class="timeline"><li><b>01</b><div><strong>Submit</strong><p>Fill in your details and attach your document.</p></div></li><li><b>02</b><div><strong>Office review</strong><p>The administrator checks the submitted file.</p></div></li><li><b>03</b><div><strong>Status update</strong><p>The office updates the document status in the dashboard.</p></div></li></ol><div class="help-card"><b>Need help?</b><p>Contact your college administration if you have questions about required documents.</p></div></aside>
+</section>
+{% endblock %}

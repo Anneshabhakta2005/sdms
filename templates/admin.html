@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="admin-heading"><div><span class="eyebrow">OFFICE WORKSPACE</span><h1>Admin dashboard</h1><p>View uploaded documents and update their review status.</p></div><a class="outline-btn" href="{{ url_for('index') }}">← Student upload page</a></div>
+<div class="stats"><div class="stat"><span>Total submissions</span><b>{{ total }}</b><small>All received documents</small></div><div class="stat"><span>Pending review</span><b>{{ pending }}</b><small>Awaiting office action</small></div><div class="stat"><span>Demo records</span><b>3</b><small>Sample entries included</small></div></div>
+<div class="table-panel"><div class="table-title"><div><h2>Submitted documents</h2><p>Newest submissions appear first.</p></div><span class="count-pill">{{ total }} records</span></div>
+<div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>DOCUMENT</th><th>SUBMITTED</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody>
+{% for doc in documents %}
+<tr><td><b>{{ doc.student_name }}</b><small>{{ doc.student_id }} · {{ doc.email }}</small></td><td><b>{{ doc.document_type }}</b><small>{{ doc.original_filename }}</small></td><td>{{ doc.uploaded_at }}</td><td><span class="status {{ doc.status|lower }}">{{ doc.status }}</span></td><td>{% if doc.stored_filename %}<a class="view-link" href="{{ url_for('document_file', doc_id=doc.id) }}" target="_blank">View file ↗</a>{% else %}<span class="muted">Demo only</span>{% endif %}
+<form class="status-form" action="{{ url_for('update_status', doc_id=doc.id) }}" method="post"><select name="status" aria-label="Update status"><option {% if doc.status=='Pending' %}selected{% endif %}>Pending</option><option {% if doc.status=='Reviewed' %}selected{% endif %}>Reviewed</option><option {% if doc.status=='Rejected' %}selected{% endif %}>Rejected</option></select><button>Save</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="empty">No documents have been submitted yet.</td></tr>{% endfor %}
+</tbody></table></div></div>
+<div class="warning-note"><b>Demo security notice:</b> The admin dashboard is intentionally open without login, as requested. Anyone who knows the website address can view student names, email addresses and uploaded files. Use fictional data for demos; add administrator authentication and access controls before using real student records.</div>
+{% endblock %}

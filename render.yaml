@@ -1,20 +1,17 @@
+
 services:
   - type: web
     name: simple-sdms
     runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
-    plan: starter
-    disk:
-      name: sdms-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: DATA_DIR
-        value: /var/data
+        value: /tmp/sdms-data
       - key: UPLOAD_FOLDER
-        value: /var/data/uploads
+        value: /tmp/sdms-data/uploads
       - key: DATABASE_PATH
-        value: /var/data/sdms.db
+        value: /tmp/sdms-data/sdms.db
       - key: SECRET_KEY
         generateValue: true
